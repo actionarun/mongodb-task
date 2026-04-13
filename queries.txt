@@ -1,0 +1,224 @@
+Question 1:-.Find all the topics and tasks which are thought in the month of October
+i.Question:-topics:
+input:
+db.topics.find({
+  date: { 
+    $gte: new Date("2020-10-01"),
+    $lte: new Date("2020-10-31") } })
+
+output:
+{
+  _id: ObjectId('69dc48042e97ceb221dda7dd'),
+  topic: 'HTML',
+  date: 2020-10-05T00:00:00.000Z
+}
+{
+  _id: ObjectId('69dc48042e97ceb221dda7de'),
+  topic: 'CSS',
+  date: 2020-10-10T00:00:00.000Z
+}
+{
+  _id: ObjectId('69dc48042e97ceb221dda7de'),
+  topic: 'CSS',
+  date: 2020-10-10T00:00:00.000Z
+}
+
+ii.Question:-tasks:
+input:
+db.tasks.find({
+  date: { 
+    $gte: new Date("2020-10-01"),
+    $lte: new Date("2020-10-31")
+  }})
+
+output:
+{
+  _id: ObjectId('69dc48762e97ceb221dda7e2'),
+  task: 'HTML Task',
+  date: 2020-10-06T00:00:00.000Z
+}
+{
+  _id: ObjectId('69dc48762e97ceb221dda7e3'),
+  task: 'CSS Task',
+  date: 2020-10-11T00:00:00.000Z
+}
+{
+  _id: ObjectId('69dc48762e97ceb221dda7e3'),
+  task: 'CSS Task',
+  date: 2020-10-11T00:00:00.000Z
+}
+
+
+Question 2:-Find all the company drives which appeared between 15 oct-2020 and 31-oct-2020
+input:
+db.company_drives.find({
+  date: { 
+    $gte: new Date("2020-10-15"),
+    $lte: new Date("2020-10-31")
+  }})
+
+output:
+{
+  _id: ObjectId('69dc4a2f2e97ceb221dda7e7'),
+  company: 'tcs',
+  date: 2020-10-16T00:00:00.000Z,
+  students: [
+    2,
+    4,
+    5
+  ]
+}
+{
+  _id: ObjectId('69dc4a2f2e97ceb221dda7e8'),
+  company: 'infosys',
+  date: 2020-10-20T00:00:00.000Z,
+  students: [
+    1,
+    3
+  ]
+}
+{
+  _id: ObjectId('69dc4a2f2e97ceb221dda7e8'),
+  company: 'infosys',
+  date: 2020-10-20T00:00:00.000Z,
+  students: [
+    1,
+    3
+  ]
+}
+
+Question 3:-Find all the company drives and students who are appeared for the placement.
+input:
+db.company_drives.find(
+    {}, { company: 1, students: 1 })
+output:
+{
+  _id: ObjectId('69dc4a2f2e97ceb221dda7e7'),
+  company: 'tcs',
+  students: [
+    2,
+    4,
+    5
+  ]
+}
+{
+  _id: ObjectId('69dc4a2f2e97ceb221dda7e8'),
+  company: 'infosys',
+  students: [
+    1,
+    3
+  ]
+}
+{
+  _id: ObjectId('69dc4a2f2e97ceb221dda7e9'),
+  company: 'hcl',
+  students: [
+    1,
+    4
+  ]
+}
+{
+  _id: ObjectId('69dc4a2f2e97ceb221dda7ea'),
+  company: 'wipro',
+  students: [
+    3
+  ]
+}
+{
+  _id: ObjectId('69dc4a2f2e97ceb221dda7eb'),
+  company: 'amazon',
+  students: [
+    5
+  ]
+}
+
+Question 4:-Find the number of problems solved by the user in codekata
+input:
+db.codekata.find({},
+{user_id:('69247aff778dbff11fca765c'),solved:1})
+
+output:
+{
+  _id: ObjectId('69dc434a2e97ceb221dda7d3'),
+  solved: 35,
+  user_id: '69247aff778dbff11fca765c'
+}
+{
+  _id: ObjectId('69dc434a2e97ceb221dda7d4'),
+  solved: 40,
+  user_id: '69247aff778dbff11fca765c'
+}
+{
+  _id: ObjectId('69dc434a2e97ceb221dda7d5'),
+  solved: 50,
+  user_id: '69247aff778dbff11fca765c'
+}
+{
+  _id: ObjectId('69dc434a2e97ceb221dda7d6'),
+  solved: 20,
+  user_id: '69247aff778dbff11fca765c'
+}
+{
+  _id: ObjectId('69dc434a2e97ceb221dda7d7'),
+  solved: 45,
+  user_id: '69247aff778dbff11fca765c'
+}
+
+Question 5:-Find all the mentors with who has the mentee's count more than 15
+input:
+db.mentors.find({ mentees: { $gt: 15 } })
+output:
+{
+  _id: ObjectId('69dc4b6b2e97ceb221dda7ec'),
+  name: 'thirupathi',
+  mentees: 20
+}
+{
+  _id: ObjectId('69dc4b6b2e97ceb221dda7ed'),
+  name: 'rupan',
+  mentees: 40
+}
+{
+  _id: ObjectId('69dc4b6b2e97ceb221dda7f0'),
+  name: 'sakthi',
+  mentees: 30
+}
+{
+  _id: ObjectId('69dc4b6b2e97ceb221dda7f0'),
+  name: 'sakthi',
+  mentees: 30
+}
+
+
+Question 6:-Find the number of users who are absent and task is not submitted  between 15 oct-2020 and 31-oct-2020
+input:
+db.attendance.find({
+  date: {
+    $gte: new Date("2020-10-15"),
+    $lte: new Date("2020-10-31")
+  },
+  status: "absent",
+  task_submitted: false
+})
+output:
+{
+  _id: ObjectId('69dc46f82e97ceb221dda7d9'),
+  user_id: ObjectId('69dc3f5c2e97ceb221dda7cf'),
+  date: 2020-10-18T00:00:00.000Z,
+  status: 'absent',
+  task_submitted: false
+}
+{
+  _id: ObjectId('69dc46f82e97ceb221dda7db'),
+  user_id: ObjectId('69dc3f5c2e97ceb221dda7d1'),
+  date: 2020-10-25T00:00:00.000Z,
+  status: 'absent',
+  task_submitted: false
+}
+{
+  _id: ObjectId('69dc46f82e97ceb221dda7dc'),
+  user_id: ObjectId('69dc3f5c2e97ceb221dda7d2'),
+  date: 2020-10-30T00:00:00.000Z,
+  status: 'absent',
+  task_submitted: false
+}
